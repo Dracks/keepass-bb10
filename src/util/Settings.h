@@ -10,6 +10,8 @@
 #ifndef SETTINGS_H_
 #define SETTINGS_H_
 
+#include <QMap>
+#include <QObject>
 #include <QStringList>
 #include "util/PasswordGenerator.h"
 

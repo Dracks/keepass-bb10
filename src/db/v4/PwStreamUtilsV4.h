@@ -9,7 +9,7 @@
 #define PWSTREAMUTILSV4_H_
 
 #include <QtXml/QXmlStreamReader>
-#include <QDateTime.h>
+#include <QDateTime>
 #include "db/PwUuid.h"
 
 struct PwStreamUtilsV4

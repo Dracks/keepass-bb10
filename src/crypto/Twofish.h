@@ -24,6 +24,8 @@
  */
 
 
+#include <QtGlobal>
+
 /*
  * A Twofish_Byte must be an unsigned 8-bit integer.
  * It must also be the elementary data size of your C platform,

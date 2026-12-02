@@ -6,7 +6,7 @@
  */
 
 #include <PwUuid.h>
-#include <QUuid.h>
+#include <QtCore/QUuid>
 #include "util/Util.h"
 
 const int UUID_SIZE = 16;

@@ -1,6 +1,8 @@
 #ifndef _RIJNDAEL_H_
 #define _RIJNDAEL_H_
 
+#include <QtGlobal>
+
 //
 // File : Rijndael.h
 // Creation date : Sun Nov 5 2000 03:21:05 CEST

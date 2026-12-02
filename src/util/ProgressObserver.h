@@ -8,6 +8,8 @@
 #ifndef PROGRESSOBSERVER_H_
 #define PROGRESSOBSERVER_H_
 
+#include <QtGlobal>
+
 /**
  * Interface for classes monitoring the progress of time-consuming processes.
  */

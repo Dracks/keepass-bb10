@@ -9,6 +9,12 @@
 
 #include "Util.h"
 
+#include <cstdarg>
+#if defined(__QNX__)
+// QNX's zlib.h expects va_list to be visible as std::va_list in C++ mode,
+// but the BB10 C++ headers only declare it in the global namespace.
+namespace std { using ::va_list; }
+#endif
 #include <zlib.h>
 #include <zconf.h>
 

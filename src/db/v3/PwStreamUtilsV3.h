@@ -8,8 +8,8 @@
 #ifndef PWSTREAMUTILSV3_H_
 #define PWSTREAMUTILSV3_H_
 
-#include <QDataStream.h>
-#include <QDateTime.h>
+#include <QDataStream>
+#include <QDateTime>
 
 struct PwStreamUtilsV3
 {
