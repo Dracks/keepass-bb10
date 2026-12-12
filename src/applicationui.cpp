@@ -7,6 +7,7 @@
 
 #include "applicationui.hpp"
 
+#include <bb/ApplicationInfo>
 #include <bb/cascades/Application>
 #include <bb/cascades/AbstractPane>
 #include <bb/cascades/LocaleHandler>
@@ -89,6 +90,9 @@ void ApplicationUI::initQml(bb::cascades::Application *app) {
     qml->setContextProperty("app", this);
     qml->setContextProperty("appSettings", this->settings);
     qml->setContextProperty("database", this->database);
+    // The package metadata is the single source of truth for the display name
+    // and version, so release tooling only has to update bar-descriptor.xml.
+    qml->setContextProperty("appInfo", new bb::ApplicationInfo(this));
 
     // Create root object for the UI
     qmlRoot = qml->createRootObject<AbstractPane>();

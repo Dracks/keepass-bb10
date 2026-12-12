@@ -22,7 +22,7 @@ PageWithWatchdog {
                 Invocation {
                     id: invokeSendEmail
                     query {
-                        uri: "mailto:blackberry@popleteev.com?subject=" + Application.applicationName 
+                        uri: "mailto:blackberry@popleteev.com?subject=" + appInfo.title 
                                 + "%20(v" + Application.applicationVersion + ")"
                         invokeActionId: "bb.action.SENDEMAIL"
                         invokeTargetId: "sys.pim.uib.email.hybridcomposer"
@@ -43,7 +43,7 @@ PageWithWatchdog {
                 topPadding:    30
                 bottomPadding: 20
                 Label{
-                    text: Application.applicationName
+                    text: appInfo.title
                     textStyle.base: SystemDefaults.TextStyles.BigText
                     horizontalAlignment: HorizontalAlignment.Center
                 }
