@@ -45,7 +45,8 @@ PwField* PwField::clone() const {
 }
 
 QString PwField::toString() const {
-    return (_isProtected ? "<protected> " : "<not protected> ") + _name + " = " + _value;
+    // Never render the field value: it can be a password or another secret.
+    return (_isProtected ? "<protected> " : "<not protected> ") + _name;
 }
 
 bool PwField::matchesQuery(const QString& query) const {
