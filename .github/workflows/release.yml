@@ -1,0 +1,108 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to release, for example 0.2.0"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    env:
+      # Pin a toolchain digest here if builds start drifting.
+      BB10_BUILDER_IMAGE: ghcr.io/xiazy/blackberry10-toolchain:latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Prepare version
+        id: version
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          normalized=$(./scripts/prepare-release.sh "$RELEASE_VERSION")
+          echo "version=$normalized" >> "$GITHUB_OUTPUT"
+          echo "tag=v$normalized" >> "$GITHUB_OUTPUT"
+
+      - name: Check tag is new
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          set -euo pipefail
+          if git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then
+            echo "tag $TAG already exists" >&2
+            exit 1
+          fi
+
+      - name: Commit version bump
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bar-descriptor.xml assets/AboutPage.qml
+          git commit -m "chore(release): $TAG"
+
+      - name: Run tests
+        run: |
+          set -euo pipefail
+          for test in tests/*.test.js; do
+            node "$test"
+          done
+
+      - name: Build BAR
+        run: ./build.sh
+
+      - name: Upload BAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: flight-tracker-bar-${{ steps.version.outputs.tag }}
+          path: build/*.bar
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Tag and push
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          set -euo pipefail
+          # The checkout keeps no credentials (the build container mounts .git),
+          # so authenticate only now, after the build has finished.
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 | tr -d '\n')
+          git tag -a "$TAG" -m "$TAG"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" \
+            push --atomic origin "HEAD:main" "refs/tags/$TAG"
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          set -euo pipefail
+          gh release create "$TAG" \
+            build/*.bar \
+            --title "$TAG" \
+            --generate-notes \
+            --verify-tag
