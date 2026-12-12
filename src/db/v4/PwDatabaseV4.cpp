@@ -17,6 +17,8 @@
 #include "util/Util.h"
 #include "db/v4/DefsV4.h"
 #include "db/v4/PwStreamUtilsV4.h"
+#include "db/v4/ProgressBoundsV4.h"
+#include "db/kdbx/Kdbx4Reader.h"
 
 // Cypher parameters and signatures
 const QByteArray SALSA_20_ID = QByteArray("\x02\x00\x00\x00", 4);
@@ -28,20 +30,6 @@ const int INITIAL_VECTOR_SIZE = 16;
 
 // Default number of transform rounds for new DBs
 const quint64 DEFAULT_TRANSFORM_ROUNDS = 123456; // ~2 seconds delay on BB Q10
-
-// DB unlock stages progress percentage
-const quint8 UNLOCK_PROGRESS_KEY_TRANSFORM[]  = { 0, 60};
-const quint8 UNLOCK_PROGRESS_DECRYPTION[]     = {60, 70};
-const quint8 UNLOCK_PROGRESS_READ_BLOCKS[]    = {70, 75};
-const quint8 UNLOCK_PROGRESS_GZIP_INFLATE[]   = {75, 80};
-const quint8 UNLOCK_PROGRESS_XML_PARSING[]    = {80, 100};
-
-// DB save stages progress percentage
-const quint8 SAVE_PROGRESS_KEY_TRANSFORM[]  = { 0, 65};
-const quint8 SAVE_PROGRESS_XML_WRITING[]    = {65, 80};
-const quint8 SAVE_PROGRESS_GZIP_DEFLATE[]   = {80, 85};
-const quint8 SAVE_PROGRESS_WRITE_BLOCKS[]   = {85, 90};
-const quint8 SAVE_PROGRESS_ENCRYPTION[]     = {90, 100};
 
 PwHeaderV4::PwHeaderV4(QObject* parent) : QObject(parent), data() {
     initialized = false;
@@ -307,7 +295,8 @@ PwDatabaseV4::PwDatabaseV4(QObject* parent) :
         combinedKey(SB_SHA256_DIGEST_LEN, 0),
         aesKey(SB_SHA256_DIGEST_LEN, 0),
         salsa20(),
-        deletedObjects() {
+        deletedObjects(),
+        _kdbx4ReadOnly(false) {
     header.setParent(this);
     meta.setParent(this);
 }
@@ -361,6 +350,7 @@ void PwDatabaseV4::clear() {
     meta.clear();
     Util::safeClear(combinedKey);
     Util::safeClear(aesKey);
+    _kdbx4ReadOnly = false;
 
     qDeleteAll(deletedObjects);
     deletedObjects.clear();
@@ -380,12 +370,57 @@ void PwDatabaseV4::load(const QByteArray& dbFileData, const QString& password, c
         return;
     }
 
+    if (dbFileData.size() >= 12) {
+        const quint32 version = (quint8)dbFileData.at(8) |
+                                ((quint32)(quint8)dbFileData.at(9) << 8) |
+                                ((quint32)(quint8)dbFileData.at(10) << 16) |
+                                ((quint32)(quint8)dbFileData.at(11) << 24);
+        if ((version >> 16) == 4) {
+            if (loadKdbx4()) {
+                emit dbUnlocked();
+            } else {
+                // Clean up at higher abstraction levels when opening fails.
+                emit dbLocked();
+            }
+            return;
+        }
+    }
+
     if (readDatabase(dbFileData)) {
         emit dbUnlocked();
     } else {
         // This is needed to clean up at higher abstraction levels
         emit dbLocked();
     }
+}
+
+bool PwDatabaseV4::loadKdbx4() {
+    const Kdbx4ReadResult result = Kdbx4Reader::read(
+        getDatabaseFilePath(), combinedKey, this, this);
+
+    switch (result.status) {
+    case Kdbx4ReadResult::Success:
+        if (_rootGroup) {
+            delete _rootGroup;
+        }
+        _rootGroup = result.rootGroup;
+        _kdbx4ReadOnly = true;
+        return true;
+    case Kdbx4ReadResult::InvalidCredentials:
+        emit invalidPasswordOrKey();
+        return false;
+    case Kdbx4ReadResult::ResourceError:
+        emit dbLoadError(result.message, ErrorCodesV4::KDBX4_RESOURCE_ERROR);
+        return false;
+    case Kdbx4ReadResult::FormatError:
+    default:
+        emit dbLoadError(result.message, ErrorCodesV4::KDBX4_FORMAT_ERROR);
+        return false;
+    }
+}
+
+bool PwDatabaseV4::isReadOnly() const {
+    return _kdbx4ReadOnly;
 }
 
 /** Converts the password string to its raw representation, as of format version's rules */
@@ -775,6 +810,12 @@ bool PwDatabaseV4::save(QByteArray& outData) {
     QString saveErrorMessage = tr("Cannot save database", "An error message");
     outData.clear();
 
+    if (_kdbx4ReadOnly) {
+        emit dbSaveError(tr("This KDBX 4 database is read-only in this version."),
+                         READ_ONLY_DATABASE);
+        return false;
+    }
+
     // Randomize encryption seeds
     if (!header.randomizeInitialVectors()) {
         LOG("PwDatabaseV4::save() failed to randomize header seeds");
@@ -972,6 +1013,12 @@ ErrorCodesV4::ErrorCode PwDatabaseV4::encryptData(QByteArray& rawData, QByteArra
  * Returns true if successful, otherwise emits an error and returns false.
  */
 bool PwDatabaseV4::changeMasterKey(const QString& password, const QByteArray& keyFileData) {
+    if (_kdbx4ReadOnly) {
+        emit dbSaveError(tr("The master key of a read-only KDBX 4 database cannot be changed."),
+                         READ_ONLY_DATABASE);
+        return false;
+    }
+
     if (!PwDatabase::changeMasterKey(password, keyFileData))
         return false;
 

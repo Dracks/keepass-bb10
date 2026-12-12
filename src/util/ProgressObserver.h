@@ -10,11 +10,15 @@
 
 #include <QtGlobal>
 
+class Kdbx4Reader;
+
 /**
  * Interface for classes monitoring the progress of time-consuming processes.
  */
 class ProgressObserver {
 private:
+    friend class Kdbx4Reader;
+
     int fromPercent;
     int toPercent;
     int rawMax;

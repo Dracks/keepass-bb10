@@ -107,7 +107,8 @@ void TimedClipboard::activateFirst() {
     bb::system::Clipboard::clear();
     bool result = this->insert(DATA_TYPE, firstContent);
     if (result) {
-        LOG("Clipboard content: %s", this->value(DATA_TYPE).constData());
+        // Never log clipboard content: it is commonly a password or username.
+        LOG("Clipboard updated (first content)");
         modified = true;
         emit inserted();
         selectedContentType = CONTENT_FIRST;
@@ -120,7 +121,8 @@ void TimedClipboard::activateSecond() {
     bb::system::Clipboard::clear();
     bool result = this->insert(DATA_TYPE, secondContent);
     if (result) {
-        LOG("Clipboard content: %s", this->value(DATA_TYPE).constData());
+        // Never log clipboard content: it is commonly a password or username.
+        LOG("Clipboard updated (second content)");
         modified = true;
         emit inserted();
         selectedContentType = CONTENT_SECOND;

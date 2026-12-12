@@ -17,7 +17,8 @@ Sheet {
     property bool creationMode: (!field)
 
     onFieldChanged: {
-        console.log("edit field: " + field);
+        // Log only the field name; the value may be a password or other secret.
+        console.log("edit field: " + (field ? field.name : "<new>"));
         if (field) {
             fieldName = field.name;
             fieldValue = field.value;

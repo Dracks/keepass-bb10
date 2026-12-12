@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(KeePassB LANGUAGES CXX)
+project(KeePassB LANGUAGES C CXX)
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/arm/o.le-v7-g")
 
@@ -15,6 +15,7 @@ set(KEEPASSB_SOURCES
     src/db/PwEntry.cpp
     src/db/PwGroup.cpp
     src/db/PwUuid.cpp
+    src/db/kdbx/Kdbx4Reader.cpp
     src/db/v3/PwDatabaseV3.cpp
     src/db/v3/PwEntryV3.cpp
     src/db/v3/PwGroupV3.cpp
@@ -25,6 +26,7 @@ set(KEEPASSB_SOURCES
     src/db/v4/PwGroupV4.cpp
     src/db/v4/PwMetaV4.cpp
     src/db/v4/PwStreamUtilsV4.cpp
+    src/db/v4/ProgressBoundsV4.cpp
     src/main.cpp
     src/ui/ActiveFrame.cpp
     src/util/PasswordGenerator.cpp
@@ -32,6 +34,31 @@ set(KEEPASSB_SOURCES
     src/util/Settings.cpp
     src/util/TimedClipboard.cpp
     src/util/Util.cpp
+)
+
+set(KDBX_C_SOURCES
+    src/db/kdbx/kdbx/aescrypt.c
+    src/db/kdbx/kdbx/aeskey.c
+    src/db/kdbx/kdbx/aes_modes.c
+    src/db/kdbx/kdbx/aestab.c
+    src/db/kdbx/kdbx/hmac.c
+    src/db/kdbx/kdbx/memzero.c
+    src/db/kdbx/kdbx/sha2.c
+    src/db/kdbx/kdbx/kdbx_arena.c
+    src/db/kdbx/kdbx/kdbx_data.c
+    src/db/kdbx/kdbx/kdbx_kdf_params.c
+    src/db/kdbx/kdbx/kdbx_parser.c
+    src/db/kdbx/kdbx/kdbx_protected.c
+    src/db/kdbx/kdbx/xml_parser.c
+    src/db/kdbx/kdbx_inner_header.c
+    src/db/kdbx/kdbx_model_loader.c
+    src/db/kdbx/argon2/src/argon2.c
+    src/db/kdbx/argon2/src/core.c
+    src/db/kdbx/argon2/src/encoding.c
+    src/db/kdbx/argon2/src/ref.c
+    src/db/kdbx/argon2/src/blake2/blake2b.c
+    src/db/kdbx/platform/stubs.c
+    src/db/kdbx/platform/kdbx_gzip_zlib.c
 )
 
 set(KEEPASSB_MOC_HEADERS
@@ -60,6 +87,11 @@ set(KEEPASSB_INCLUDE_DIRS
     src/db
     src/db/v3
     src/db/v4
+    src/db/kdbx
+    src/db/kdbx/kdbx
+    src/db/kdbx/platform/include
+    src/db/kdbx/argon2/include
+    src/db/kdbx/argon2/src
     src/ui
     src/util
 )
@@ -79,6 +111,7 @@ qt4_add_resources(KEEPASSB_QRC_SOURCES assets.qrc)
 
 add_executable(KeePassB
     ${KEEPASSB_SOURCES}
+    ${KDBX_C_SOURCES}
     ${KEEPASSB_MOC_SOURCES}
     ${KEEPASSB_QRC_SOURCES}
 )
@@ -87,6 +120,19 @@ target_include_directories(KeePassB PRIVATE ${KEEPASSB_INCLUDE_DIRS})
 
 # The database layer uses dynamic_cast to distinguish V3/V4 model objects.
 target_compile_options(KeePassB PRIVATE -frtti)
+
+target_compile_definitions(KeePassB PRIVATE ARGON2_NO_THREADS)
+# bb10-build always configures Debug, which means -O0. On the phone that makes
+# key derivation and model loading take minutes (or look like a hang), so keep
+# the debug symbols but optimize the whole target.
+target_compile_options(KeePassB PRIVATE
+    $<$<COMPILE_LANGUAGE:C>:-std=gnu99>
+    $<$<CONFIG:Debug>:-O2>
+)
+
+# Developer-only on-device probe: opens a KDBX 4 file named by a trigger file.
+target_sources(KeePassB PRIVATE $<$<CONFIG:Debug>:src/db/kdbx/Kdbx4SelfTest.cpp>)
+target_compile_definitions(KeePassB PRIVATE $<$<CONFIG:Debug>:KEEPASSB_KDBX4_SELFTEST>)
 
 # QtMobility headers include their siblings as <qsensor.h> and
 # <qmobilityglobal.h>, so both module directories must be on the include path.

@@ -10,3 +10,7 @@
 /plan.txt
 /history.txt
 /market
+
+# Host test build products (sources end in .c)
+/tests/host/test_*
+!/tests/host/test_*.c

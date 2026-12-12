@@ -27,6 +27,10 @@
 
 #include <Qt/qdeclarativedebug.h>
 
+#ifdef KEEPASSB_KDBX4_SELFTEST
+#include "db/kdbx/Kdbx4SelfTest.h"
+#endif
+
 using namespace bb::cascades;
 
 Q_DECL_EXPORT int main(int argc, char **argv)
@@ -43,6 +47,11 @@ Q_DECL_EXPORT int main(int argc, char **argv)
             appUi, SLOT(onInvoke(const bb::system::InvokeRequest&)));
     Q_ASSERT(res);
     Q_UNUSED(res);
+
+#ifdef KEEPASSB_KDBX4_SELFTEST
+    // Developer-only probe. It is a no-op unless its trigger file is present.
+    Kdbx4SelfTest::runIfRequested();
+#endif
 
     // Enter the application main event loop.
     return Application::exec();

@@ -208,6 +208,13 @@ int PwDatabase::search(const SearchParams& params, QList<PwEntry*> &searchResult
 }
 
 /**
+ * Returns false for the base database; read-only databases override this.
+ */
+bool PwDatabase::isReadOnly() const {
+    return false;
+}
+
+/**
  * Changes DB's master key to the given combination.
  * Returns true if successful, otherwise emits an error and returns false.
  */
@@ -289,7 +296,7 @@ void PwDatabaseFacade::releaseDatabase(bool lockFirst) {
   * Indicates whether the DB can be edited/saved.
   */
 bool PwDatabaseFacade::isEditable() const {
-    return !isDemoDatabase();
+    return db && !isDemoDatabase() && !db->isReadOnly();
 }
 
 bool PwDatabaseFacade::isDemoDatabase() const {
@@ -462,6 +469,12 @@ Q_INVOKABLE bool PwDatabaseFacade::save() {
     }
     if (isLocked()) {
         LOG("Cannot save - DB is locked");
+        return false;
+    }
+
+    if (db->isReadOnly()) {
+        emit dbSaveError(tr("This KDBX 4 database is read-only in this version."),
+                         PwDatabase::READ_ONLY_DATABASE);
         return false;
     }
 

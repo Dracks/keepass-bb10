@@ -31,6 +31,7 @@ public:
         KEY_TRANSFORM_ERROR_1    = 0x06,
         KEY_TRANSFORM_ERROR_2    = 0x07,
         KEY_TRANSFORM_ERROR_3    = 0x08,
+        READ_ONLY_DATABASE       = 0x09,
 
         // child classes' specific codes start from 0x10
     };
@@ -100,6 +101,12 @@ public:
     virtual void lock();
     /** Returns the database format version */
     virtual int getFormatVersion() = 0;
+
+    /**
+     * Returns true if the loaded database cannot be saved/modified by this version
+     * (for example, KDBX 4 databases opened through the read-only engine).
+     */
+    virtual bool isReadOnly() const;
 
     /**
      * Returns the entries which contain given query text

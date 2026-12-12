@@ -184,7 +184,7 @@ NavigationPane {
             query {
                 invokeActionId: "bb.action.OPEN"
                 invokeTargetId: "sys.settings.target"
-                data: "org.KeePassB"
+                data: "es.jaumesingla.keepass"
                 mimeType: "settings/view"
                 uri: "settings://permissions"
             }
