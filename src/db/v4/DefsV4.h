@@ -203,6 +203,10 @@ public:
         INVALID_ATTACHMENT_REFERENCE_1      = 0xA0,
         INVALID_ATTACHMENT_REFERENCE_2      = 0xA1,
 
+        // read-only KDBX 4 engine errors
+        KDBX4_FORMAT_ERROR                  = 0xB0,
+        KDBX4_RESOURCE_ERROR                = 0xB1,
+
         // saving errors
         BLOCK_HASHING_ERROR            = 0xC0,
         GZIP_COMPRESS_ERROR            = 0xC1,

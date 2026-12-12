@@ -5,7 +5,7 @@
 
 <qnx xmlns="http://www.qnx.com/schemas/application/1.0">
 
-    <id>org.KeePassB</id>
+    <id>es.jaumesingla.keepass</id>
     <name>KeePassB</name>
     <versionNumber>2.5.3</versionNumber>
     <buildId>0</buildId>

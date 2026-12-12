@@ -142,8 +142,13 @@ private:
     // helper var, remembers XML stream size between calls to onXmlParsingProgress
     qint64 xmlSize;
 
+    // True when the database was opened through the read-only KDBX 4 engine.
+    bool _kdbx4ReadOnly;
+
     // Reads the encrypted DB; in case of errors emits appropriate signals and returns false.
     bool readDatabase(const QByteArray& dbBytes);
+    // Opens a KDBX 4 database through the vendored read-only engine.
+    bool loadKdbx4();
     // Decrypts the DB's data using current keys.
     ErrorCodesV4::ErrorCode decryptData(const QByteArray& encryptedData, QByteArray& decryptedData);
     // Extracts data blocks from the decrypted data stream, verifying hashes.
@@ -200,6 +205,9 @@ public:
 
     /** Returns the database format version */
     virtual int getFormatVersion() { return 4; };
+
+    /** Returns true when opened read-only through the KDBX 4 engine. */
+    virtual bool isReadOnly() const;
 
     /**
      * Returns the Backup group of this database.

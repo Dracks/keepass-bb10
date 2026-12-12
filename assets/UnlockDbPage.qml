@@ -339,7 +339,9 @@ Page {
                     if (appSettings.quickUnlockEnabled) {
                         app.prepareQuickUnlock(password);
                     }
-                    unlockProgressDialog.progress = 0;
+                    // -1 shows an activity indicator while Argon2 runs, which
+                    // can take tens of seconds on older devices.
+                    unlockProgressDialog.progress = -1;
                     unlockProgressDialog.show();
                 }
                 passwordEdit.text = "";
