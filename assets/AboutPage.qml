@@ -57,6 +57,13 @@ PageWithWatchdog {
                     textStyle.base: SystemDefaults.TextStyles.PrimaryText
                     horizontalAlignment: HorizontalAlignment.Center
                 }
+                Label{
+                    text: qsTr("KeePass Berry is a fork of KeePassB with added support for KeePass 2.x databases in KDBX 4 format.", "Description of the project's origin in the 'About' screen") + Retranslate.onLocaleOrLanguageChanged
+                    topMargin: 20
+                    multiline: true
+                    horizontalAlignment: HorizontalAlignment.Center
+                    textStyle.base: SystemDefaults.TextStyles.BodyText
+                }
                 Divider {
                     topMargin: 30
                     bottomMargin: 30
