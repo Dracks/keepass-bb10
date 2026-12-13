@@ -85,7 +85,7 @@ static void test_parse_success(void) {
     assert(header.stream_id == 3);
     assert(header.key_size == 32);
     assert(xml_offset == payload_size - strlen(XML));
-    assert(strcmp((const char*)payload + xml_offset, XML) == 0);
+    assert(memcmp(payload + xml_offset, XML, strlen(XML)) == 0);
 
     KDBXProtectedStream stream;
     assert(kdbx_inner_header_init_protected_stream(&header, &stream, error, sizeof(error)));
