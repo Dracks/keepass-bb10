@@ -233,7 +233,7 @@ Page {
                 visible: demoMode
                 topMargin: 20
                 verticalAlignment: VerticalAlignment.Center
-                text: qsTr("Demo database enables you to test KeePassB without importing a real database.\nTo continue, tap the lock symbol below.", "Description of the 'Demo Database' option. The 'lock symbol' refers to a button with a padlock icon.") + Retranslate.onLocaleOrLanguageChanged
+                text: qsTr("Demo database enables you to test KeePass Berry without importing a real database.\nTo continue, tap the lock symbol below.", "Description of the 'Demo Database' option. The 'lock symbol' refers to a button with a padlock icon.") + Retranslate.onLocaleOrLanguageChanged
                 multiline: true
             }
         }

@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    env:
+      # Pin a toolchain digest here if builds start drifting.
+      BB10_BUILDER_IMAGE: ghcr.io/xiazy/blackberry10-toolchain:latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Run host tests
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y zlib1g-dev
+          make -C tests/host test
+
+      - name: Build BAR
+        run: |
+          set -euo pipefail
+          docker run --rm --user "$(id -u):$(id -g)" \
+            -e HOME=/tmp/bb10-home \
+            -v "$PWD":/src \
+            "$BB10_BUILDER_IMAGE" \
+            bb10-build /src
+
+      - name: Upload BAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: keepass-berry-bar
+          path: build/*.bar
+          if-no-files-found: error
+          retention-days: 14

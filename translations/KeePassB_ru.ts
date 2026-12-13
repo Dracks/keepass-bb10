@@ -53,9 +53,9 @@
     </message>
     <message>
         <location filename="../assets/AboutPage.qml" line="97"/>
-        <source>KeePassB does not collect any personal data nor share it with anyone.</source>
+        <source>KeePass Berry does not collect any personal data nor share it with anyone.</source>
         <comment>Content of the &apos;Privacy Policy&apos; help page</comment>
-        <translation>KeePassB не собирает никаких персональных данных, никуда ничего не отправляет, и вообще не имеет прямого доступа к сети.</translation>
+        <translation>KeePass Berry не собирает никаких персональных данных, никуда ничего не отправляет, и вообще не имеет прямого доступа к сети.</translation>
     </message>
 </context>
 <context>
@@ -238,13 +238,13 @@
     </message>
     <message>
         <source>Quick Unlock is a function which enables you to re-access your database using a short &quot;quick password&quot;.
-Please enable Quick Unlock before opening your database with the full master password. Thus KeePassB will remember the Quick Password - a few characters of the master password (actually, their SHA-256 hash).
+Please enable Quick Unlock before opening your database with the full master password. Thus KeePass Berry will remember the Quick Password - a few characters of the master password (actually, their SHA-256 hash).
 In this mode, the database is only partially locked: it remains decrypted in the memory, but the user interface is covered by Quick Unlock screen asking for the Quick Password. If the entered password matches the one remembered, you get access to the database. Otherwise, the database is completely closed and cleared from the memory and will require the full master password again. There is only one attempt to enter correct Quick Password.
 NOTE: For safety reasons, the bottom-left Lock button always closes the database completely, even in Quick Unlock mode.</source>
         <comment>Information about Quick Lock function.</comment>
         <translation type="obsolete">Функция &quot;Быстрый Доступ&quot; позволяет ускорить повторное обращение к базе паролей используя упрощенный &quot;быстрый пароль&quot;.
 
-Быстрый Доступ нужно включить перед тем как открывать базу с помощью полного основного пароля. Таким образом KeePassB запомнит &quot;быстрый пароль&quot; — несколько символов основного пароля (точнее, их SHA-256 хеш-код).
+Быстрый Доступ нужно включить перед тем как открывать базу с помощью полного основного пароля. Таким образом KeePass Berry запомнит &quot;быстрый пароль&quot; — несколько символов основного пароля (точнее, их SHA-256 хеш-код).
 
 В этом режиме, база паролей закрывается только частично: она остается в памяти расшифрованное, но интерфейс закрывается экраном Быстрого Доступа с запросом быстрого пароля. Если введенный пароль соответствует запомненному, доступ к базе открывается. В противном случае, база паролей полностью закрывается и очищается из памяти; чтобы открыть ее, потребуется снова ввести полный пароль. Быстрый Доступ дает только одну попытку на правильный ввод упрощенного пароля.
 
@@ -403,7 +403,7 @@ NOTE: For safety reasons, the bottom-left Lock button always closes the database
         <location filename="../assets/AppSettings.qml" line="341"/>
         <source>Quick Unlock is a function which enables you to re-access your database using a short &quot;quick password&quot;.
 
-Please enable Quick Unlock before opening your database with the full master password. Thus KeePassB will remember the Quick Password - a few characters of the master password (actually, their SHA-256 hash).
+Please enable Quick Unlock before opening your database with the full master password. Thus KeePass Berry will remember the Quick Password - a few characters of the master password (actually, their SHA-256 hash).
 
 In this mode, the database is only partially locked: it remains decrypted in the memory, but the user interface is covered by Quick Unlock screen asking for the Quick Password. If the entered password matches the one remembered, you get access to the database. Otherwise, the database is completely closed and cleared from the memory and will require the full master password again. There is only one attempt to enter correct Quick Password.
 
@@ -411,7 +411,7 @@ NOTE: For safety reasons, the bottom-left Lock button always closes the database
         <comment>Information about Quick Lock function.</comment>
         <translation>Функция &quot;Быстрый Доступ&quot; позволяет ускорить повторное обращение к базе паролей используя упрощенный &quot;быстрый пароль&quot;.
 
-Быстрый Доступ нужно включить перед тем как открывать базу с помощью полного основного пароля. Таким образом KeePassB запомнит &quot;быстрый пароль&quot; — несколько символов основного пароля (точнее, их SHA-256 хеш-код).
+Быстрый Доступ нужно включить перед тем как открывать базу с помощью полного основного пароля. Таким образом KeePass Berry запомнит &quot;быстрый пароль&quot; — несколько символов основного пароля (точнее, их SHA-256 хеш-код).
 
 В этом режиме, база паролей закрывается только частично: она остается в памяти расшифрованное, но интерфейс закрывается экраном Быстрого Доступа с запросом быстрого пароля. Если введенный пароль соответствует запомненному, доступ к базе открывается. В противном случае, база паролей полностью закрывается и очищается из памяти; чтобы открыть ее, потребуется снова ввести полный пароль. Быстрый Доступ дает только одну попытку на правильный ввод упрощенного пароля.
 
@@ -488,9 +488,9 @@ NOTE: For safety reasons, the bottom-left Lock button always closes the database
     </message>
     <message>
         <location filename="../assets/AppSettings.qml" line="118"/>
-        <source>Recommend KeePassB</source>
+        <source>Recommend KeePass Berry</source>
         <comment>Button/action to open the app store and rate this app.</comment>
-        <translation>Порекомендовать KeePassB</translation>
+        <translation>Порекомендовать KeePass Berry</translation>
     </message>
     <message>
         <location filename="../assets/AppSettings.qml" line="119"/>
@@ -1514,10 +1514,10 @@ NOTE: For safety reasons, the bottom-left Lock button always closes the database
     </message>
     <message>
         <location filename="../assets/UnlockDbPage.qml" line="235"/>
-        <source>Demo database enables you to test KeePassB without importing a real database.
+        <source>Demo database enables you to test KeePass Berry without importing a real database.
 To continue, tap the lock symbol below.</source>
         <comment>Description of the &apos;Demo Database&apos; option. The &apos;lock symbol&apos; refers to a button with a padlock icon.</comment>
-        <translation>Демонстрационная база позволяет попробовать KeePassB без создания реальной базы паролей.
+        <translation>Демонстрационная база позволяет попробовать KeePass Berry без создания реальной базы паролей.
 Чтобы продолжить, нажмите иконку с замком.</translation>
     </message>
     <message>
@@ -2132,9 +2132,9 @@ To continue, tap the lock symbol below.</source>
     </message>
     <message>
         <location filename="../assets/main.qml" line="168"/>
-        <source>In order to work correctly, KeePassB needs your permission to access file storage of this device. Please change permission settings and restart the app.</source>
+        <source>In order to work correctly, KeePass Berry needs your permission to access file storage of this device. Please change permission settings and restart the app.</source>
         <comment>Instructions shown when the user has not allowed the app to access files in phone&apos;s memory.</comment>
-        <translation>Для корректной работы KeePassB нужен доступ к к файловой системе устройства. Пожалуйста, измените настроки прав доступа и перезапустите приложение.</translation>
+        <translation>Для корректной работы KeePass Berry нужен доступ к к файловой системе устройства. Пожалуйста, измените настроки прав доступа и перезапустите приложение.</translation>
     </message>
     <message>
         <location filename="../assets/main.qml" line="170"/>

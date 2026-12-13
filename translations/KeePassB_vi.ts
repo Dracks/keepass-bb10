@@ -60,10 +60,10 @@
     </message>
     <message>
         <location filename="../assets/AboutPage.qml" line="97"/>
-        <source>KeePassB does not collect any personal data nor share it with anyone.</source>
+        <source>KeePass Berry does not collect any personal data nor share it with anyone.</source>
         <comment>Content of the &apos;Privacy Policy&apos; help page</comment>
         <translatorcomment>Nội dung  các trang trợ giúp chính sách riêng tư</translatorcomment>
-        <translation>Ứng dụng KeePassB không thu thập bất kỳ dữ liệu cá nhân không chia sẻ nó với bất cứ ai.</translation>
+        <translation>Ứng dụng KeePass Berry không thu thập bất kỳ dữ liệu cá nhân không chia sẻ nó với bất cứ ai.</translation>
     </message>
 </context>
 <context>
@@ -278,16 +278,16 @@
         <location filename="../assets/AppSettings.qml" line="341"/>
         <source>Quick Unlock is a function which enables you to re-access your database using a short &quot;quick password&quot;.
 
-Please enable Quick Unlock before opening your database with the full master password. Thus KeePassB will remember the Quick Password - a few characters of the master password (actually, their SHA-256 hash).
+Please enable Quick Unlock before opening your database with the full master password. Thus KeePass Berry will remember the Quick Password - a few characters of the master password (actually, their SHA-256 hash).
 
 In this mode, the database is only partially locked: it remains decrypted in the memory, but the user interface is covered by Quick Unlock screen asking for the Quick Password. If the entered password matches the one remembered, you get access to the database. Otherwise, the database is completely closed and cleared from the memory and will require the full master password again. There is only one attempt to enter correct Quick Password.
 
 NOTE: For safety reasons, the bottom-left Lock button always closes the database completely, even in Quick Unlock mode.</source>
         <comment>Information about Quick Lock function.</comment>
-        <translation>Mở khoá nhanh là một chức năng cho phép bạn để lại truy cập cơ sở dữ liệu của bạn bằng cách sử dụng một đoạn ngắn &quot;mật khẩu nhanh chóng&quot;. 
-		
-Xin vui lòng cho phép Mở khoá nhanh trước khi mở cơ sở dữ liệu của bạn với mật khẩu chủ đầy đủ. Vì vậy, KeePassB sẽ nhớ Mật khẩu nhanh - một vài kí tự trong mục khẩu chủ ( trên thực tế, dựa trên SHA - 256 Hash).
-		
+        <translation>Mở khoá nhanh là một chức năng cho phép bạn để lại truy cập cơ sở dữ liệu của bạn bằng cách sử dụng một đoạn ngắn &quot;mật khẩu nhanh chóng&quot;.
+
+Xin vui lòng cho phép Mở khoá nhanh trước khi mở cơ sở dữ liệu của bạn với mật khẩu chủ đầy đủ. Vì vậy, KeePass Berry sẽ nhớ Mật khẩu nhanh - một vài kí tự trong mục khẩu chủ ( trên thực tế, dựa trên SHA - 256 Hash).
+
 Trong chế độ này, cơ sở dữ liệu chỉ có một phần bị khóa: nó vẫn còn giải mã trong bộ nhớ, nhưng giao diện người dùng được bao phủ bởi nhanh chóng mở khóa màn hình yêu cầu cho mật khẩu nhanh chóng. Nếu mật khẩu đã nhập phù hợp với một trong những lần nhập trước đó, bạn nhận được quyền truy cập vào cơ sở dữ liệu. Nếu không, cơ sở dữ liệu là hoàn toàn đóng cửa và xóa bộ nhớ và sẽ yêu cầu mật khẩu chủ đầy đủ một lần nữa. Đó là chỉ có một cố gắng để nhập đúng mật khẩu nhanh chóng.
 
 Lưu ý: Vì lý do an toàn, nút dưới cùng bên trái khóa luôn luôn đóng cơ sở dữ liệu hoàn toàn, ngay cả trong chế độ mở khoá nhanh.</translation>
@@ -532,10 +532,10 @@ Lưu ý: Vì lý do an toàn, nút dưới cùng bên trái khóa luôn luôn đ
     </message>
     <message>
         <location filename="../assets/AppSettings.qml" line="118"/>
-        <source>Recommend KeePassB</source>
+        <source>Recommend KeePass Berry</source>
         <comment>Button/action to open the app store and rate this app.</comment>
         <translatorcomment>Nút/hành động để mở kho ứng dụng và xếp hạng ứng dụng này.</translatorcomment>
-        <translation>Đánh giá KeePassB</translation>
+        <translation>Đánh giá KeePass Berry</translation>
     </message>
     <message>
         <location filename="../assets/AppSettings.qml" line="119"/>
@@ -1513,12 +1513,12 @@ Lưu ý: Vì lý do an toàn, nút dưới cùng bên trái khóa luôn luôn đ
     </message>
     <message>
         <source>Quick Unlock is a function which enables you to re-access your database using a short &quot;quick password&quot;.
-Please enable Quick Unlock before opening your database with the full master password. Thus KeePassB will remember the Quick Password - a few characters of the master password (actually, their SHA-256 hash).
+Please enable Quick Unlock before opening your database with the full master password. Thus KeePass Berry will remember the Quick Password - a few characters of the master password (actually, their SHA-256 hash).
 In this mode, the database is only partially locked: it remains decrypted in the memory, but the user interface is covered by Quick Unlock screen asking for the Quick Password. If the entered password matches the one remembered, you get access to the database. Otherwise, the database is completely closed and cleared from the memory and will require the full master password again. There is only one attempt to enter correct Quick Password.
 NOTE: For safety reasons, the bottom-left Lock button always closes the database completely, even in Quick Unlock mode.</source>
         <comment>Information about Quick Lock function.</comment>
         <translatorcomment>Thông tin về chức năng mở khoá nhanh.</translatorcomment>
-        <translation type="obsolete">Mở khoá nhanh là một chức năng cho phép bạn để lại truy cập cơ sở dữ liệu của bạn bằng cách sử dụng một đoạn ngắn &quot;mật khẩu nhanh chóng&quot;. Xin vui lòng cho phép nhanh chóng mở khóa trước khi mở cơ sở dữ liệu của bạn với đầy đủ chủ mật khẩu. Do đó KeePassB sẽ nhớ mật khẩu nhanh chóng - một vài ký tự trong mật khẩu chủ (trên thực tế, của dữ liệu nhiễu SHA-256). 
+        <translation type="obsolete">Mở khoá nhanh là một chức năng cho phép bạn để lại truy cập cơ sở dữ liệu của bạn bằng cách sử dụng một đoạn ngắn &quot;mật khẩu nhanh chóng&quot;. Xin vui lòng cho phép nhanh chóng mở khóa trước khi mở cơ sở dữ liệu của bạn với đầy đủ chủ mật khẩu. Do đó KeePass Berry sẽ nhớ mật khẩu nhanh chóng - một vài ký tự trong mật khẩu chủ (trên thực tế, của dữ liệu nhiễu SHA-256).
 Trong chế độ này, cơ sở dữ liệu chỉ có một phần bị khóa: nó vẫn còn giải mã trong bộ nhớ, nhưng giao diện người dùng được bao phủ bởi nhanh chóng mở khóa màn hình yêu cầu cho mật khẩu nhanh chóng. Nếu mật khẩu đã nhập phù hợp với một trong những lần nhập trước đó, bạn nhận được quyền truy cập vào cơ sở dữ liệu. Nếu không, cơ sở dữ liệu là hoàn toàn đóng cửa và xóa bộ nhớ và sẽ yêu cầu mật khẩu chủ đầy đủ một lần nữa. Đó là chỉ có một cố gắng để nhập đúng mật khẩu nhanh chóng.
 Lưu ý: Vì lý do an toàn, nút dưới cùng bên trái khóa luôn luôn đóng cơ sở dữ liệu hoàn toàn, ngay cả trong chế độ mở khoá nhanh.</translation>
     </message>
@@ -1716,11 +1716,11 @@ Lưu ý: Vì lý do an toàn, nút dưới cùng bên trái khóa luôn luôn đ
     </message>
     <message>
         <location filename="../assets/UnlockDbPage.qml" line="235"/>
-        <source>Demo database enables you to test KeePassB without importing a real database.
+        <source>Demo database enables you to test KeePass Berry without importing a real database.
 To continue, tap the lock symbol below.</source>
         <comment>Description of the &apos;Demo Database&apos; option. The &apos;lock symbol&apos; refers to a button with a padlock icon.</comment>
         <translatorcomment>Mô tả về các tùy chọn &apos;Giới thiệu cơ sở dữ liệu&apos;. &apos;Khóa biểu tượng&apos; đề cập đến một nút mà một biểu tượng khóa móc.</translatorcomment>
-        <translation>Giới thiệu cơ sở dữ liệu cho phép bạn kiểm tra KeePassB mà không cần nhập khẩu cơ sở dữ liệu thực tế. Để tiếp tục, hãy nhấp vào biểu tượng khóa dưới đây.</translation>
+        <translation>Giới thiệu cơ sở dữ liệu cho phép bạn kiểm tra KeePass Berry mà không cần nhập khẩu cơ sở dữ liệu thực tế. Để tiếp tục, hãy nhấp vào biểu tượng khóa dưới đây.</translation>
     </message>
     <message>
         <location filename="../assets/UnlockDbPage.qml" line="245"/>
@@ -2400,10 +2400,10 @@ To continue, tap the lock symbol below.</source>
     </message>
     <message>
         <location filename="../assets/main.qml" line="168"/>
-        <source>In order to work correctly, KeePassB needs your permission to access file storage of this device. Please change permission settings and restart the app.</source>
+        <source>In order to work correctly, KeePass Berry needs your permission to access file storage of this device. Please change permission settings and restart the app.</source>
         <comment>Instructions shown when the user has not allowed the app to access files in phone&apos;s memory.</comment>
         <translatorcomment>Hiển thị hướng dẫn khi người dùng đã không cho phép ứng dụng truy cập tập tin trong bộ nhớ điện thoại</translatorcomment>
-        <translation>Để làm việc một cách chính xác, KeePassB cần bạn cấp quyền truy cập tập tin lưu trữ trên thiết bị này. Xin vui lòng thay đổi thiết lập cấp phép và khởi động lại các ứng dụng.</translation>
+        <translation>Để làm việc một cách chính xác, KeePass Berry cần bạn cấp quyền truy cập tập tin lưu trữ trên thiết bị này. Xin vui lòng thay đổi thiết lập cấp phép và khởi động lại các ứng dụng.</translation>
     </message>
     <message>
         <location filename="../assets/main.qml" line="170"/>

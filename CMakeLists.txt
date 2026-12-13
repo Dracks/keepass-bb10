@@ -116,6 +116,10 @@ add_executable(KeePassB
     ${KEEPASSB_QRC_SOURCES}
 )
 
+# The CMake target keeps its historical name, but the packaged executable is
+# named after the app so the BAR descriptor and build output stay consistent.
+set_target_properties(KeePassB PROPERTIES OUTPUT_NAME keepass-berry)
+
 target_include_directories(KeePassB PRIVATE ${KEEPASSB_INCLUDE_DIRS})
 
 # The database layer uses dynamic_cast to distinguish V3/V4 model objects.

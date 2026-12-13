@@ -22,7 +22,7 @@ PageWithWatchdog {
                 Invocation {
                     id: invokeSendEmail
                     query {
-                        uri: "mailto:blackberry@popleteev.com?subject=" + Application.applicationName 
+                        uri: "mailto:blackberry@popleteev.com?subject=" + appInfo.title 
                                 + "%20(v" + Application.applicationVersion + ")"
                         invokeActionId: "bb.action.SENDEMAIL"
                         invokeTargetId: "sys.pim.uib.email.hybridcomposer"
@@ -43,7 +43,7 @@ PageWithWatchdog {
                 topPadding:    30
                 bottomPadding: 20
                 Label{
-                    text: Application.applicationName
+                    text: appInfo.title
                     textStyle.base: SystemDefaults.TextStyles.BigText
                     horizontalAlignment: HorizontalAlignment.Center
                 }
@@ -56,6 +56,13 @@ PageWithWatchdog {
                     text: qsTr("\u00A92014\u20132016 Andrei Popleteev", "Developer name, do not translate") + Retranslate.onLocaleOrLanguageChanged
                     textStyle.base: SystemDefaults.TextStyles.PrimaryText
                     horizontalAlignment: HorizontalAlignment.Center
+                }
+                Label{
+                    text: qsTr("KeePass Berry is a fork of KeePassB with added support for KeePass 2.x databases in KDBX 4 format.", "Description of the project's origin in the 'About' screen") + Retranslate.onLocaleOrLanguageChanged
+                    topMargin: 20
+                    multiline: true
+                    horizontalAlignment: HorizontalAlignment.Center
+                    textStyle.base: SystemDefaults.TextStyles.BodyText
                 }
                 Divider {
                     topMargin: 30
@@ -99,7 +106,7 @@ PageWithWatchdog {
                     multiline: true
                 }
                 Label{
-                    text: qsTr("KeePassB does not collect any personal data nor share it with anyone.", "Content of the 'Privacy Policy' help page") + Retranslate.onLocaleOrLanguageChanged
+                    text: qsTr("KeePass Berry does not collect any personal data nor share it with anyone.", "Content of the 'Privacy Policy' help page") + Retranslate.onLocaleOrLanguageChanged
                     topMargin: 20
                     textFormat: TextFormat.Plain
                     textStyle.base: SystemDefaults.TextStyles.BodyText

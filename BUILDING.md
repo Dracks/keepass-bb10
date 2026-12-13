@@ -1,4 +1,4 @@
-# Building KeePassB for BlackBerry 10
+# Building KeePass Berry for BlackBerry 10
 
 The build runs entirely in the BB10 toolchain container from
 [XIAZY/blackberry10-toolchain](https://github.com/XIAZY/blackberry10-toolchain).
@@ -49,8 +49,8 @@ Add `--compile-only` before `/src` to build without packaging.
 The output is:
 
 ```text
-build/cmake/arm/o.le-v7-g/KeePassB
-build/org.KeePassB.bar
+build/cmake/arm/o.le-v7-g/keepass-berry
+build/es.jaumesingla.keepass.bar
 ```
 
 ## Using a locally built toolchain image

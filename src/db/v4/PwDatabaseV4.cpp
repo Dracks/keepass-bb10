@@ -1084,7 +1084,7 @@ PwDatabaseV4* PwDatabaseV4::createSampleDatabase(const QString& dbName) {
     entry1->setTitle(tr("Sample Entry", "Title of a sample entry"));
     entry1->setUserName(tr("john.smith", "Sample user name of a sample entry. Set to a typical person name for your language."));
     entry1->setPassword(tr("pa$$word", "Sample password of a sample entry. Translation is optional."));
-    entry1->setUrl("http://keepassb.com");
+    entry1->setUrl("https://keepass.info");
 
     return db;
 }

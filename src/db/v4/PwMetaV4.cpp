@@ -18,7 +18,7 @@
 int DEFAULT_HISTORY_MAX_ITEMS = 10; // -1 for unlimited
 int DEFAULT_HISTORY_MAX_SIZE = 6 * 1024 * 1024; // -1 for unlimited
 int DEFAULT_MAINTENANCE_HISTORY_DAYS = 365;
-const QString GENERATOR_NAME = QString("KeePassB"); // short app name, no version
+const QString GENERATOR_NAME = QString("KeePass Berry"); // short app name, no version
 
 MemoryProtection::MemoryProtection(QObject* parent) : QObject(parent) {
     clear(); // reset to default values
