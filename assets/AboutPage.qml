@@ -99,7 +99,7 @@ PageWithWatchdog {
                     multiline: true
                 }
                 Label{
-                    text: qsTr("KeePassB does not collect any personal data nor share it with anyone.", "Content of the 'Privacy Policy' help page") + Retranslate.onLocaleOrLanguageChanged
+                    text: qsTr("KeePass Berry does not collect any personal data nor share it with anyone.", "Content of the 'Privacy Policy' help page") + Retranslate.onLocaleOrLanguageChanged
                     topMargin: 20
                     textFormat: TextFormat.Plain
                     textStyle.base: SystemDefaults.TextStyles.BodyText

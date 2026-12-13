@@ -77,6 +77,8 @@ Settings::Settings(QObject* parent) : QObject(parent) {
     qmlRegisterType<Settings>("org.keepassb", 1, 0, "Settings");
 
     // Set up the QSettings object for the application with organization and application name.
+    // Keep this identity stable across the display-name rename so existing users
+    // keep their preferences and recent-files list.
     QCoreApplication::setOrganizationName("Andrei Popleteev");
     QCoreApplication::setOrganizationDomain("keepassb.org");
     QCoreApplication::setApplicationName("KeePassB");

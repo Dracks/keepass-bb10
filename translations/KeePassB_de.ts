@@ -53,9 +53,9 @@
     </message>
     <message>
         <location filename="../assets/AboutPage.qml" line="97"/>
-        <source>KeePassB does not collect any personal data nor share it with anyone.</source>
+        <source>KeePass Berry does not collect any personal data nor share it with anyone.</source>
         <comment>Content of the &apos;Privacy Policy&apos; help page</comment>
-        <translation>KeePassB sammelt keinerlei persönliche Daten noch teilt es diese mit irgendjemandem.</translation>
+        <translation>KeePass Berry sammelt keinerlei persönliche Daten noch teilt es diese mit irgendjemandem.</translation>
     </message>
 </context>
 <context>
@@ -389,7 +389,7 @@
         <location filename="../assets/AppSettings.qml" line="341"/>
         <source>Quick Unlock is a function which enables you to re-access your database using a short &quot;quick password&quot;.
 
-Please enable Quick Unlock before opening your database with the full master password. Thus KeePassB will remember the Quick Password - a few characters of the master password (actually, their SHA-256 hash).
+Please enable Quick Unlock before opening your database with the full master password. Thus KeePass Berry will remember the Quick Password - a few characters of the master password (actually, their SHA-256 hash).
 
 In this mode, the database is only partially locked: it remains decrypted in the memory, but the user interface is covered by Quick Unlock screen asking for the Quick Password. If the entered password matches the one remembered, you get access to the database. Otherwise, the database is completely closed and cleared from the memory and will require the full master password again. There is only one attempt to enter correct Quick Password.
 
@@ -397,7 +397,7 @@ NOTE: For safety reasons, the bottom-left Lock button always closes the database
         <comment>Information about Quick Lock function.</comment>
         <translation>Quick Unlock ist eine Funktion die es Ihnen ermöglicht erneut auf Ihre Datenbank zuzugreifen indem Sie ein kurzes &quot;Quick Passwort&quot; verwenden.
         
-Bitte aktivieren Sie Quick Unlock bevor Sie Ihre Datenbank mit dem vollständigen Masterpasswort öffnen. Somit wird KeePassB sich ein Quick Passwort - einige Zeichen des Masterpassworts - merken (eher ihren SHA-256 Hashwert).
+Bitte aktivieren Sie Quick Unlock bevor Sie Ihre Datenbank mit dem vollständigen Masterpasswort öffnen. Somit wird KeePass Berry sich ein Quick Passwort - einige Zeichen des Masterpassworts - merken (eher ihren SHA-256 Hashwert).
  
 In diesem Modus ist die Datenbank nur teilweise gesperrt, es liegt unverschlüsselt im Speicher aber das Benutzerinterface wird durch die Quick Unlock Anzeige, die das Quick Passwort abfragt, verborgen. Wenn das eingegebene Passwort dem gemerkten entspricht, erhalten Sie wieder Zugriff zur Datenbank. Falls nicht wird die Datenbank komplett geschlossen und aus dem Zwischenspeicher entfernt. Dann ist die Eingabe des vollständigen Master Passworts wieder erforderlich. Es gibt nur einen Versuch das korrekte Quick Passwort einzugeben.
 
@@ -474,9 +474,9 @@ HINWEIS: Aus Sicherheitsgründen sperrt  der unten links dargestellte Sperren Bu
     </message>
     <message>
         <location filename="../assets/AppSettings.qml" line="118"/>
-        <source>Recommend KeePassB</source>
+        <source>Recommend KeePass Berry</source>
         <comment>Button/action to open the app store and rate this app.</comment>
-        <translation>KeePassB empfehlen</translation>
+        <translation>KeePass Berry empfehlen</translation>
     </message>
     <message>
         <location filename="../assets/AppSettings.qml" line="119"/>
@@ -1506,10 +1506,10 @@ HINWEIS: Aus Sicherheitsgründen sperrt  der unten links dargestellte Sperren Bu
     </message>
     <message>
         <location filename="../assets/UnlockDbPage.qml" line="235"/>
-        <source>Demo database enables you to test KeePassB without importing a real database.
+        <source>Demo database enables you to test KeePass Berry without importing a real database.
 To continue, tap the lock symbol below.</source>
         <comment>Description of the &apos;Demo Database&apos; option. The &apos;lock symbol&apos; refers to a button with a padlock icon.</comment>
-        <translation>Die Beispieldatenbank ermöglicht es Ihnen KeePassB zu testen ohne eine echte Datenbank importieren zu müssen.
+        <translation>Die Beispieldatenbank ermöglicht es Ihnen KeePass Berry zu testen ohne eine echte Datenbank importieren zu müssen.
 Um fortzufahren tippen Sie das unten angezeige Symbol an.</translation>
     </message>
     <message>
@@ -2118,9 +2118,9 @@ Um fortzufahren tippen Sie das unten angezeige Symbol an.</translation>
     </message>
     <message>
         <location filename="../assets/main.qml" line="168"/>
-        <source>In order to work correctly, KeePassB needs your permission to access file storage of this device. Please change permission settings and restart the app.</source>
+        <source>In order to work correctly, KeePass Berry needs your permission to access file storage of this device. Please change permission settings and restart the app.</source>
         <comment>Instructions shown when the user has not allowed the app to access files in phone&apos;s memory.</comment>
-        <translation>Damit KeePassB korrekt funktioniert wird Zugriff auf das Dateisystem Ihres Geräts benötigt. Bitte ändern Sie die Zugriffseinstellungen und starten Sie die App erneut.</translation>
+        <translation>Damit KeePass Berry korrekt funktioniert wird Zugriff auf das Dateisystem Ihres Geräts benötigt. Bitte ändern Sie die Zugriffseinstellungen und starten Sie die App erneut.</translation>
     </message>
     <message>
         <location filename="../assets/main.qml" line="170"/>

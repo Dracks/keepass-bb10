@@ -78,7 +78,7 @@ jobs:
       - name: Upload BAR
         uses: actions/upload-artifact@v4
         with:
-          name: keepassb-bar-${{ steps.version.outputs.tag }}
+          name: keepass-berry-bar-${{ steps.version.outputs.tag }}
           path: build/*.bar
           if-no-files-found: error
           retention-days: 14

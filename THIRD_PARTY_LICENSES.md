@@ -1,6 +1,6 @@
 # Third-party licences
 
-KeePassB itself is distributed under the MIT licence (see `LICENSE.txt`).
+KeePass Berry itself is distributed under the MIT licence (see `LICENSE.txt`).
 
 The application also contains code from the following third-party projects.
 Because one of them is GPL-3.0, the **combined distributed binary is

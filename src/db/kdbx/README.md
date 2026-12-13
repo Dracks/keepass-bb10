@@ -1,6 +1,6 @@
 # vendored KDBX 4 read path
 
-This directory vendors the minimal KDBX read path used by KeePassB to open
+This directory vendors the minimal KDBX read path used by KeePass Berry to open
 KeePass 2.x / KDBX 4 databases read-only. Saving KDBX 4 is intentionally not
 implemented; KDBX 4 databases are opened read-only.
 
@@ -26,12 +26,12 @@ implemented; KDBX 4 databases are opened read-only.
 
 ## Local files (not upstream)
 
-- `flippass_build_config.h`: feature/limit overrides for KeePassB.
+- `flippass_build_config.h`: feature/limit overrides for KeePass Berry.
 - `platform/`: minimal Flipper/POSIX shim and zlib gzip adapter.
 - `kdbx_inner_header.*`: KDBX 4 inner-header parsing and protected-stream setup.
 - `kdbx_model_loader.*`: streaming XML-to-model builder (`KDBXGroup`/`KDBXEntry`).
 - `Kdbx4Reader.*`: C++ adapter that runs the read path and maps the C model into
-  KeePassB's `PwGroupV4`/`PwEntryV4` objects.
+  KeePass Berry's `PwGroupV4`/`PwEntryV4` objects.
 
 ## Local patches to vendored code
 
@@ -51,15 +51,15 @@ implemented; KDBX 4 databases are opened read-only.
   `SHA512(0xFF*8 || SHA512(masterSeed || transformedKey || 0x01))`, restoring the
   stream afterwards.
 - **Output limits:** `flippass_build_config.h` raises the output/payload limits
-  to 64 MiB for KeePassB while keeping the header and KDF limits small.
+  to 64 MiB for KeePass Berry while keeping the header and KDF limits small.
 - **Platform shim:** `platform/` provides the Flipper Zero APIs used by the
   parser (`furi`, `storage`, `stream`) and a zlib-backed gzip inflater so the
   engine builds on BB10 and on the host tests.
 
 ## Licence
 
-FlipPass is GPL-3.0-only and Argon2 is CC0-1.0 OR Apache-2.0. KeePassB itself is
+FlipPass is GPL-3.0-only and Argon2 is CC0-1.0 OR Apache-2.0. KeePass Berry itself is
 MIT-licensed. GPL-3.0 and MIT are compatible in the GPL direction: the combined
-distributed binary (KeePassB + this vendored engine) must be distributed under
+distributed binary (KeePass Berry + this vendored engine) must be distributed under
 **GPL-3.0**. See `LICENSE-FlipPass-GPL-3.0.txt`, `LICENSE-Argon2.txt`, and
 `THIRD_PARTY_LICENSES.md` at the repository root.
